@@ -205,9 +205,12 @@ const TOOLS=[
   {t:"calcbox",id:"rx"}]}
 ];
 
+const ORDER=["pestel","porter","vc","7s","swot","bcg","pareto","fish","why","sipoc","gap","dm","cba","risk","smart","raci","stake","bsc"];
+TOOLS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+const TGROUPS=[[2,B("تحليل البيئة الخارجية","External Environment")],[2,B("تحليل البيئة الداخلية","Internal Analysis")],[2,B("التلخيص والتموضع الاستراتيجي","Strategic Synthesis")],[5,B("تحليل المشكلات والعمليات","Problems and Processes")],[3,B("اتخاذ القرار","Decision Making")],[4,B("التنفيذ والمتابعة","Execution and Follow-up")]];
 // ============ State ============
 const KEY="analysis-tools-v1";
-let S={lang:"ar",tool:"swot",data:{},rows:{},meta:{}};
+let S={lang:"ar",tool:"pestel",data:{},rows:{},meta:{}};
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)S=Object.assign(S,x)}catch(e){}
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
 const T=()=>TOOLS.find(t=>t.id===S.tool)||TOOLS[0];
@@ -257,7 +260,7 @@ function ta(k,rows=1,ph=""){return `<textarea data-k="${k}" rows="${rows}" place
 function render(){
  const u=UI[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
  document.title=u.title;$("#appTitle").textContent=u.title;$("#langBtn").textContent=u.lang;$("#printBtn").textContent=u.print;$("#clearBtn").textContent=u.clear;
- $("#toolSel").innerHTML=TOOLS.map((t,i)=>`<option value="${t.id}" ${t.id===S.tool?"selected":""}>${i+1}. ${esc(L(t.name))}</option>`).join("");
+ {let i=0,h="";for(const [n,g] of TGROUPS){h+=`<optgroup label="${esc(L(g))}">`;for(let k=0;k<n;k++,i++){const t=TOOLS[i];h+=`<option value="${t.id}" ${t.id===S.tool?"selected":""}>${i+1}. ${esc(L(t.name))}</option>`}h+="</optgroup>"}$("#toolSel").innerHTML=h}
  const t=T(),m=S.meta;
  let h=`<div class="head"><div><h2>${esc(L(t.name))}</h2></div><div class="sub">${esc(u.title)}</div></div>
  <div class="meta"><label>${u.topic}<input data-m="topic" value="${esc(m.topic??"")}"></label>
